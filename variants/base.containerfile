@@ -7,7 +7,7 @@
 # Standalone build: make base
 # Variants build it automatically: make build / make build VARIANT=<name>
 
-FROM node:22-trixie-slim
+FROM node:26-trixie-slim
 
 ENV HOME=/home/node \
     LANG=C.UTF-8 \
@@ -52,7 +52,7 @@ RUN chmod 0755 /usr/local/lib/opencode/verify-common.sh
 # --------------------------------------------------
 USER node
 
-RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.2.4 \
+RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.3.0 \
     && rm -rf /tmp/npm-cache
 
 RUN /usr/local/lib/opencode/verify-common.sh

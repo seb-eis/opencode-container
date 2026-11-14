@@ -51,10 +51,10 @@ ENV CARGO_HOME=/home/node/.cargo \
     PATH="/home/node/.cargo/bin:/home/node/.dotnet:${PATH}"
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
-    | sh -s -- -y --default-toolchain 1.99.1
+    | sh -s -- -y --default-toolchain 1.100.0
 
 RUN curl --proto '=https' --tlsv1.2 -LsSf \
-    https://astral.sh/ruff/0.17.3/install.sh | sh
+    https://astral.sh/ruff/0.17.5/install.sh | sh
 
 # --------------------------------------------------
 # .NET SDK - user-local, no root, no Microsoft apt repo
@@ -62,7 +62,7 @@ RUN curl --proto '=https' --tlsv1.2 -LsSf \
 # Installs into $DOTNET_ROOT (~/.dotnet) and leaves the
 # system untouched. Pin the patch version for reproducibility.
 RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
-    && bash /tmp/dotnet-install.sh --version 10.0.403 --install-dir "$DOTNET_ROOT" --no-path \
+    && bash /tmp/dotnet-install.sh --version 10.0.404 --install-dir "$DOTNET_ROOT" --no-path \
     && rm -f /tmp/dotnet-install.sh \
     && dotnet --version
 

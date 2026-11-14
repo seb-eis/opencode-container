@@ -48,10 +48,10 @@ these instructions do not apply.
 Installed versions:
 
 ```
-node 22.23.4     npm 10.9.9       opencode 2.2.4   git 2.47.3
+node 26.13.1     npm 11.20.0      opencode 2.3.0   git 2.47.3
 rg 14.1.1        fd 10.2.0        jq 1.7           sqlite3 3.46.1
-python 3.13.5    pip 25.1.1       ruff 0.17.3
-dotnet SDK 10.0.403 (~/.dotnet)   rustc/cargo 1.99.1 (rustup)
+python 3.13.5    pip 25.1.1       ruff 0.17.5
+dotnet SDK 10.0.404 (~/.dotnet)   rustc/cargo 1.100.0 (rustup)
 gcc/g++/gdb/make, strace, ltrace, pkg-config, tree, less, procps
 ```
 
@@ -61,7 +61,7 @@ versions):
 ```
 file 5.46        unzip 6.00      zip 3.0           zstd 1.5.7
 lsof 4.99.4      iproute2 6.15.0 psmisc 23.7       man-db 2.13.1
-openssh 10.0p1   rsync 3.4.1     xxd (vim 9.1.1230) shellcheck 0.10.0
+openssh 10.0p1   rsync 3.5.0     xxd (vim 9.1.1230) shellcheck 0.10.0
 shfmt 3.8.0      git-lfs 3.6.1   bzip2, xz-utils
 ```
 
@@ -205,8 +205,8 @@ command from the credential file instead.
 
 1. Common packages and system setup go in `variants/base.containerfile`;
    variant-specific toolchains go in `variants/<name>.containerfile`.
-   Keep pinned versions (opencode 2.2.4, ruff 0.17.3, rust 1.99.1,
-   dotnet 10.0.403) unless the task is to upgrade.
+   Keep pinned versions (opencode 2.3.0, ruff 0.17.5, rust 1.100.0,
+   dotnet 10.0.404) unless the task is to upgrade.
 2. Add common checks to `scripts/verify-common.sh`; add variant-specific
    checks to the `USER node` verification block in that variant. Every new binary
    should be exercised as the runtime user, not root.
