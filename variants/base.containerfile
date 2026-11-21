@@ -21,9 +21,9 @@ ENV HOME=/home/node \
 # --------------------------------------------------
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        bash ca-certificates curl git ripgrep fd-find jq sqlite3 less procps \
-        tree file unzip zip zstd lsof iproute2 psmisc man-db openssh-client \
-        rsync xxd shellcheck shfmt git-lfs bzip2 xz-utils \
+        bash ca-certificates curl git ripgrep fd-find jq sqlite3 sqlite3-tools \
+        less procps tree file unzip zip zstd lsof iproute2 psmisc man-db \
+        openssh-client rsync xxd shellcheck shfmt git-lfs bzip2 xz-utils \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -52,7 +52,7 @@ RUN chmod 0755 /usr/local/lib/opencode/verify-common.sh
 # --------------------------------------------------
 USER node
 
-RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.3.0 \
+RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.3.2 \
     && rm -rf /tmp/npm-cache
 
 RUN /usr/local/lib/opencode/verify-common.sh

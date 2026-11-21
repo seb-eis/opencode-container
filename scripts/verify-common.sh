@@ -11,6 +11,7 @@ rg --version
 fd --version
 jq --version
 sqlite3 --version
+sqlite3_analyzer --version
 opencode --version
 
 # Basic toolbox added to the shared base.
@@ -35,5 +36,9 @@ test -w /home/node/.local/share/opencode/snapshot
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp" /tmp/npm-cache' EXIT
+sqlite3 "$tmp/check.db" 'CREATE TABLE t(x); INSERT INTO t VALUES (1);'
+sqlite3_analyzer "$tmp/check.db" >/dev/null
+sqldiff "$tmp/check.db" "$tmp/check.db" >/dev/null
+showdb "$tmp/check.db" >/dev/null
 npm install --cache /tmp/npm-cache --prefix "$tmp" cowsay >/dev/null
 "$tmp/node_modules/.bin/cowsay" -t ok >/dev/null

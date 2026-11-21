@@ -62,7 +62,7 @@ RUN curl --proto '=https' --tlsv1.2 -LsSf \
 # Installs into $DOTNET_ROOT (~/.dotnet) and leaves the
 # system untouched. Pin the patch version for reproducibility.
 RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
-    && bash /tmp/dotnet-install.sh --version 10.0.404 --install-dir "$DOTNET_ROOT" --no-path \
+    && bash /tmp/dotnet-install.sh --version 11.0.100 --install-dir "$DOTNET_ROOT" --no-path \
     && rm -f /tmp/dotnet-install.sh \
     && dotnet --version
 

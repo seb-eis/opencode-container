@@ -1,0 +1,1 @@
+../../mocassin/docs/opencode/mocassin.containerfile

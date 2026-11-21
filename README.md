@@ -48,10 +48,11 @@ required; language toolchains are installed per-user inside the image.
 ### Default image (standard)
 
 The default variant is the shared base plus the full toolchain: rustup, .NET SDK
-10.0.404, Python 3, pip/venv, ruff, cmake, ninja, yq, gcc/g++, gdb, strace,
+11.0.100, Python 3, pip/venv, ruff, cmake, ninja, yq, gcc/g++, gdb, strace,
 ltrace, pkg-config, and the OpenCode CLI. The base itself provides Debian 13
 (trixie), Node 26, the OpenCode CLI, and a common toolbox: `file`,
-`unzip`/`zip`, `zstd`, `lsof`, `iproute2` (`ss`/`ip`), `psmisc`, `man-db`,
+`sqlite3`/`sqlite3-tools` (`sqlite3_analyzer`, `sqldiff`), `unzip`/`zip`,
+`zstd`, `lsof`, `iproute2` (`ss`/`ip`), `psmisc`, `man-db`,
 `openssh-client`, `rsync`, `xxd`, `shellcheck`, `shfmt`, and `git-lfs`.
 
 Debian's `yq` package is the Python-based 3.x implementation, not mikefarah's
