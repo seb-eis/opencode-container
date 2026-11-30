@@ -48,7 +48,7 @@ these instructions do not apply.
 Installed versions:
 
 ```
-node 26.13.1     npm 11.20.0      opencode 2.3.2   git 2.47.3
+node 26.13.1     npm 11.20.0      opencode 2.4.3   git 2.47.3
 rg 14.1.1        fd 10.2.0        jq 1.7           sqlite3 3.46.1
 python 3.13.5    pip 25.1.1       ruff 0.17.5      sqlite3-tools 3.46.1
 dotnet SDK 11.0.100 (~/.dotnet)   rustc/cargo 1.100.0 (rustup)
@@ -205,7 +205,7 @@ command from the credential file instead.
 
 1. Common packages and system setup go in `variants/base.containerfile`;
    variant-specific toolchains go in `variants/<name>.containerfile`.
-   Keep pinned versions (opencode 2.3.2, ruff 0.17.5, rust 1.100.0,
+   Keep pinned versions (opencode 2.4.3, ruff 0.17.5, rust 1.100.0,
    dotnet 11.0.100) unless the task is to upgrade.
 2. Add common checks to `scripts/verify-common.sh`; add variant-specific
    checks to the `USER node` verification block in that variant. Every new binary

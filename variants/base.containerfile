@@ -52,7 +52,7 @@ RUN chmod 0755 /usr/local/lib/opencode/verify-common.sh
 # --------------------------------------------------
 USER node
 
-RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.3.2 \
+RUN npm install --global --cache /tmp/npm-cache @opencode/cli@2.4.3 \
     && rm -rf /tmp/npm-cache
 
 RUN /usr/local/lib/opencode/verify-common.sh
