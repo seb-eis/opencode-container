@@ -75,7 +75,7 @@ Python-based 3.x, not mikefarah's v4).
 | Location | Persistence |
 | --- | --- |
 | `/workspace` | Host directory — persists. Put all work here. |
-| `~/.local/share/opencode` | Named podman volume `opencode-data` — persists (sessions, logs, shell history). |
+| `~/.local/share/opencode` | Named podman volume `opencode-data-<12 hex>` (one per launch directory by default) — persists (sessions, logs, shell history). Set `OPENCODE_VOLUME` to share one volume across directories. |
 | `~/.config` | Repository `.config/` mounted at `~/.config` (`OPENCODE_USERCONFIG` overrides) — persists (gitignored git config, credentials, and `service.json`). |
 | `~/.local/share/opencode/snapshot` | **tmpfs**, mode `1777` — wiped every run. `git init` works, but never store anything needed later. |
 | `/`, `/tmp`, rest of `$HOME` | Container-local — lost on exit. |
@@ -225,5 +225,6 @@ command from the credential file instead.
 Launcher knobs (see `opencode`): `OPENCODE_IMAGE` (default
 `opencode:standard`, used only when no variant is selected), `OPENCODE_VARIANT`
 (selects `opencode:<name>`; `--variant` overrides it), `OPENCODE_VOLUME` (default
-`opencode-data`), `OPENCODE_USERCONFIG` (default `.config/`).
+`opencode-data-<12 hex>` derived per launch directory from `pwd -P`),
+`OPENCODE_USERCONFIG` (default `.config/`).
 `OPENCODE_GITCONFIG` is a make/install-token knob only.

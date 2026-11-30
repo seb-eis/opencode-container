@@ -166,7 +166,7 @@ in the host checkout.
 | Host | Container | Notes |
 | --- | --- | --- |
 | `$(pwd)` | `/workspace` | Your project; primary persistent work area. |
-| volume `opencode-data` | `~/.local/share/opencode` | Sessions, logs, shell history. |
+| volume `opencode-data-<hash>` | `~/.local/share/opencode` | Sessions, logs, shell history. Default volume name is derived from the physical current working directory (`pwd -P`) as `opencode-data-<first 12 hex chars of its sha256>`; set `OPENCODE_VOLUME` to force a shared or custom volume. |
 | `<repo-directory>/.config/` | `~/.config/` | Writable config/credentials (gitignored); override with `OPENCODE_USERCONFIG`. |
 | `<repo-directory>/opencode.json` | `~/.config/opencode/opencode.json` | Read-only; only when the `opencode_api_key` secret exists. |
 | tmpfs | `~/.local/share/opencode/snapshot` | Wiped on every run. |
@@ -265,7 +265,7 @@ exercise the whole chain.
 | --- | --- |
 | `OPENCODE_IMAGE` | `opencode:standard` — used only when no variant is selected |
 | `OPENCODE_VARIANT` | unset — selects `opencode:<variant>`; `--variant` overrides it |
-| `OPENCODE_VOLUME` | `opencode-data` |
+| `OPENCODE_VOLUME` | `opencode-data-<12 hex>` (derived per launch directory) |
 | `OPENCODE_USERCONFIG` | `<repo-directory>/.config/` |
 
 `OPENCODE_GITCONFIG` is not a launcher knob; it only overrides where
@@ -276,7 +276,7 @@ exercise the whole chain.
 | Location | Persists across runs? |
 | --- | --- |
 | `/workspace` | Host directory — yes. Put all work here. |
-| `~/.local/share/opencode` | Named podman volume `opencode-data` — yes (sessions, logs, shell history). |
+| `~/.local/share/opencode` | Named podman volume `opencode-data-<12 hex>` (one per launch directory by default) — yes (sessions, logs, shell history). Set `OPENCODE_VOLUME` to share one volume across directories. |
 | `<repo-directory>/.config/` | Repository `.config/` mounted at `~/.config/` — yes (gitignored config + credentials; override with `OPENCODE_USERCONFIG`). |
 | `~/.local/share/opencode/snapshot` | tmpfs, mode `1777` — **wiped every run**. Do not store anything needed later. |
 | `/`, `/tmp`, rest of `$HOME` | Container‑local — lost on exit. |

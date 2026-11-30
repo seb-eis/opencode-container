@@ -6,7 +6,6 @@ self=$(readlink -f -- "$0" 2>/dev/null || printf '%s\n' "$0")
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
 
 IMAGE="${OPENCODE_IMAGE:-opencode:standard}"
-VOLUME="${OPENCODE_VOLUME:-opencode-data}"
 USERCONFIG="${OPENCODE_USERCONFIG:-$repo_dir/.config/}"
 VARIANT="${OPENCODE_VARIANT:-}"
 BASE_VARIANT="base"
@@ -16,6 +15,30 @@ die() {
 	echo "error: $*" >&2
 	exit 2
 }
+
+# Print the first 12 hex chars of the sha256 of the physical current working
+# directory. Used to derive the default per-directory data volume name.
+launch_dir_hash() {
+	if command -v sha256sum >/dev/null 2>&1; then
+		pwd -P | sha256sum | cut -c1-12
+	elif command -v shasum >/dev/null 2>&1; then
+		pwd -P | shasum -a 256 | cut -c1-12
+	elif command -v openssl >/dev/null 2>&1; then
+		pwd -P | openssl dgst -sha256 | awk '{print $NF}' | cut -c1-12
+	else
+		die "no sha256 utility found (need sha256sum, shasum, or openssl)"
+	fi
+}
+
+# Default to one data volume per launch directory so sessions do not leak
+# between projects. The name is derived from the physical current working
+# directory (pwd -P) via the first 12 hex chars of its sha256. A non-empty
+# OPENCODE_VOLUME overrides this, exactly as before.
+if [ -n "${OPENCODE_VOLUME:-}" ]; then
+	VOLUME="$OPENCODE_VOLUME"
+else
+	VOLUME="opencode-data-$(launch_dir_hash)"
+fi
 
 # Options are consumed until the first non-option argument; everything from
 # there on is passed to the OpenCode CLI unchanged.
