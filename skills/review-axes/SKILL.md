@@ -54,3 +54,8 @@ For a cross-cutting review, use the project's repository-wide checklist when one
 where they fit. Run validation commands when your permissions allow them; otherwise ask the caller to run them and
 inspect the supplied outputs. Return the reviewed scope, exact checks and results, findings by axis, verdict, and
 review limits.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [code-review skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

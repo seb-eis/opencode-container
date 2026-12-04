@@ -56,3 +56,8 @@ log, add the new record there and link it from the affected design or code.
 
 Return the canonical term and edge-case check, the glossary or ADR changes made, and any terminology decision that
 still needs owner input.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [domain-modeling skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

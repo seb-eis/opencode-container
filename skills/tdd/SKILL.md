@@ -48,3 +48,8 @@ before the fix. If no correct seam exists, record that as a design finding and s
 
 For a mechanical change that does not alter behaviour, record why a new test adds no signal when the project keeps
 such decisions. Never silently omit a regression test for a real bug.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [tdd skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

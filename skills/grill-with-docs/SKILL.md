@@ -16,3 +16,8 @@ Call the `skill` tool for `grilling`, then for `domain-modeling`, and combine th
 4. Return the settled decisions, the records created, and any open question with an owner.
 
 Do not write design or implementation during the interview, and do not create a parallel record system.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [grill-with-docs skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

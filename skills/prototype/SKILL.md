@@ -39,3 +39,8 @@ validated behaviour through the normal design, test, and review process; never p
 
 If the prototype cannot answer the question within the timebox, stop and choose a different investigation method
 rather than expanding it into production code.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [prototype skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).
