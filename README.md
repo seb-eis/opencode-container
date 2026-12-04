@@ -54,8 +54,9 @@ ltrace, pkg-config, and the OpenCode CLI. The base itself provides Debian 13
 `sqlite3`/`sqlite3-tools` (`sqlite3_analyzer`, `sqldiff`), `unzip`/`zip`,
 `zstd`, `lsof`, `iproute2` (`ss`/`ip`), `psmisc`, `man-db`,
 `openssh-client`, `rsync`, `xxd`, `shellcheck`, `shfmt`, and `git-lfs`. The
-base also bakes the shared skills described in [Shared skills and
-agents](#shared-skills-and-agents) at `/opt/opencode/skills`.
+base also bakes the shared skills at `/opt/opencode/skills` and the standard
+agents at `/etc/opencode/agents`; see [Shared skills and
+agents](#shared-skills-and-agents).
 
 Debian's `yq` package is the Python-based 3.x implementation, not mikefarah's
 v4; its syntax differs from v4 examples. It lives in the standard variant only,
@@ -188,8 +189,7 @@ that is forwarded to the OpenCode CLI.
 ## Shared skills and agents
 
 Beyond the toolchain, the repository carries workflow material for OpenCode:
-shared skills that ship in every image, and portable agent definitions that you
-install into a config directory yourself.
+shared skills and standard agent definitions that ship in every image.
 
 ### Shared skills
 
@@ -243,10 +243,10 @@ exercise the whole uncached chain.
 
 ### Agent definitions
 
-`agents/` holds portable OpenCode V2 agent definitions for global use. They are
-deliberately not baked into the image: they encode a personal workflow and
-should only appear in sessions where you install them. They are only active
-once installed and selected, and they assume the
+`agents/` holds the standard OpenCode V2 agent definitions. They are copied
+into every image at `/etc/opencode/agents`, OpenCode's system configuration
+directory, so every variant has the same agents without a copy step. The
+writable `~/.config` mount cannot hide them. They assume the
 `opencode-go/deepseek-v4.1-flash` model from `opencode.json`; edit the `model:`
 line if you use another provider or model.
 
@@ -263,19 +263,13 @@ The definitions also carry permissions: `copilot` asks before `git push`,
 perform; `review` can edit only review Markdown. `lead` cannot edit code or
 always-code documentation and must not review or merge without owner approval.
 
-OpenCode discovers agents globally in `~/.config/opencode/agents/<name>.md` or
-per project in `.opencode/agents/<name>.md`. In this container `~/.config` is
-the repository's gitignored `.config/`, so install them on the host with:
-
-```sh
-mkdir -p .config/opencode/agents
-cp agents/*.md .config/opencode/agents/
-```
-
-They then persist across container runs without being committed. Install into a
-project's `.opencode/agents/` instead when the workflow belongs to that project.
-Select an agent in the TUI, or set `default_agent` in your OpenCode
-configuration to choose the primary agent new sessions start with.
+To add or change a standard agent, edit `agents/<name>.md` and rebuild the base,
+just like a skill. OpenCode can also discover user agents in
+`~/.config/opencode/agents/<name>.md` and project agents in
+`.opencode/agents/<name>.md`, but the system-level definitions take precedence
+for a matching ID; use a different ID for a local variant. Select an agent in
+the TUI, or set `default_agent` in your OpenCode configuration to choose the
+primary agent new sessions start with.
 
 ## GitHub token
 

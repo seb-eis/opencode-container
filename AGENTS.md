@@ -30,7 +30,7 @@ these instructions do not apply.
 | `opencode` | Launcher: `podman run ... "$IMAGE" "$@"` |
 | `opencode.json` | Maps the OpenCode Go provider to the `opencode_api_key` podman secret; mounted read-only when the secret exists |
 | `skills/` | Shared OpenCode skills baked into the image at `/opt/opencode/skills` and registered via `opencode.json` |
-| `agents/` | Portable OpenCode agent definitions for global installation; not baked into the image |
+| `agents/` | Shared OpenCode agent definitions baked into the image at `/etc/opencode/agents` as system configuration |
 | `.config/` | Gitignored, mounted at `~/.config`; holds git credentials and `service.json` |
 | `README.md` | User-facing build/run/token documentation |
 | `AGENTS.md` | Canonical agent instructions (this file) |
@@ -79,6 +79,7 @@ Python-based 3.x, not mikefarah's v4).
 | `/workspace` | Host directory — persists. Put all work here. |
 | `~/.local/share/opencode` | Named podman volume `opencode-data-<12 hex>` (one per launch directory by default) — persists (sessions, logs, shell history). Set `OPENCODE_VOLUME` to share one volume across directories. |
 | `~/.config` | Repository `.config/` mounted at `~/.config` (`OPENCODE_USERCONFIG` overrides) — persists (gitignored git config, credentials, and `service.json`). |
+| `/etc/opencode/agents` | Image content — persists for the life of the image; rebuild to change the standard agents. |
 | `~/.local/share/opencode/snapshot` | **tmpfs**, mode `1777` — wiped every run. `git init` works, but never store anything needed later. |
 | `/`, `/tmp`, rest of `$HOME` | Container-local — lost on exit. |
 
@@ -209,6 +210,8 @@ command from the credential file instead.
    variant-specific toolchains go in `variants/<name>.containerfile`.
    Keep pinned versions (opencode 2.4.3, ruff 0.17.5, rust 1.100.0,
    dotnet 11.0.100) unless the task is to upgrade.
+   Shared skills and agent definitions live in `skills/` and `agents/`;
+   changing either requires a rebuild.
 2. Add common checks to `scripts/verify-common.sh`; add variant-specific
    checks to the `USER node` verification block in that variant. Every new binary
    should be exercised as the runtime user, not root.
