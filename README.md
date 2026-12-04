@@ -53,7 +53,9 @@ ltrace, pkg-config, and the OpenCode CLI. The base itself provides Debian 13
 (trixie), Node 26, the OpenCode CLI, and a common toolbox: `file`,
 `sqlite3`/`sqlite3-tools` (`sqlite3_analyzer`, `sqldiff`), `unzip`/`zip`,
 `zstd`, `lsof`, `iproute2` (`ss`/`ip`), `psmisc`, `man-db`,
-`openssh-client`, `rsync`, `xxd`, `shellcheck`, `shfmt`, and `git-lfs`.
+`openssh-client`, `rsync`, `xxd`, `shellcheck`, `shfmt`, and `git-lfs`. The
+base also bakes the shared skills described in [Shared skills and
+agents](#shared-skills-and-agents) at `/opt/opencode/skills`.
 
 Debian's `yq` package is the Python-based 3.x implementation, not mikefarah's
 v4; its syntax differs from v4 examples. It lives in the standard variant only,
@@ -182,6 +184,98 @@ with working directory `/workspace`.
 
 Options are consumed only up to the first non‑option argument; everything after
 that is forwarded to the OpenCode CLI.
+
+## Shared skills and agents
+
+Beyond the toolchain, the repository carries workflow material for OpenCode:
+shared skills that ship in every image, and portable agent definitions that you
+install into a config directory yourself.
+
+### Shared skills
+
+`skills/` is copied into the shared base at `/opt/opencode/skills`, and
+`opencode.json` registers that directory in its `skills` array. Every variant
+therefore has the same skills, and they survive the writable `~/.config` mount
+because they live in the image rather than in the mounted configuration.
+OpenCode advertises a skill to the model when its description matches the task;
+you can also load one explicitly by mentioning `@<skill-id>`. Skills whose
+frontmatter sets `opencode/autoinvoke: false` are not advertised and must be
+loaded explicitly.
+
+| Skill ID | Use when |
+| --- | --- |
+| `codebase-design` | Shaping a module interface or test boundary, or judging whether an abstraction earns its place. |
+| `dev-discipline` | Every implementation assignment; load explicitly before changing files (manual). |
+| `diagnosing-bugs` | A hard bug or performance regression needs a red-capable feedback loop before a theory. |
+| `documentation` | Adding or updating docs, API docs, changelogs, tutorials, or reference pages. |
+| `domain-modeling` | Overloaded names, domain vocabulary, a glossary, or a durable decision that deserves an ADR. |
+| `git-workflow` | Creating branches, committing, opening PRs, or merging. |
+| `grilling` | An ambiguous request needs settled decisions before design or implementation. |
+| `grill-with-docs` | Stress-testing a plan while recording ADRs and glossary entries; combines `grilling` and `domain-modeling` (manual). |
+| `performance` | Code is slow, a gate regresses, or a benchmark needs updating. |
+| `prototype` | A state model, interaction, or interface needs a runnable answer before design is frozen. |
+| `refactoring` | Renaming, extracting, or restructuring without changing observable behaviour. |
+| `research` | A bounded external question needs a cited, version-aware answer from primary sources. |
+| `review-axes` | Reviewing a diff, design, or completion audit on separate Spec and Standards axes. |
+| `security-review` | Before merging security-sensitive changes, or when auditing the codebase. |
+| `tdd` | Approved feature work or bug fixes, test-first. |
+| `teach` | A stateful, mission-driven, multi-session course (manual). |
+| `testing-strategies` | Property-based, fuzzing, integration, or contract tests beyond unit TDD. |
+| `writing-for-agents` | Writing a skill, `AGENTS.md`/`CLAUDE.md`, or another document an agent consumes. |
+
+`writing-for-agents` also ships `SKILL-MECHANICS.md`, which it points to for
+frontmatter, invocation choice, and router skills.
+
+To add or change a skill, create `skills/<skill-id>/SKILL.md` with `name` and
+`description` frontmatter and keep any supporting files beside it. The
+directory name is the skill ID and must be lower-case kebab-case; paths inside
+the skill are relative to that directory. The parent directory is already
+registered, so no `opencode.json` change is needed; rebuild so the image picks
+up the new files:
+
+```sh
+make build                    # base + default variant
+make build VARIANT=minimal    # or another variant
+```
+
+Use `make rebuild` / `make rebuild VARIANT=<name>` when you also want to
+exercise the whole uncached chain.
+
+### Agent definitions
+
+`agents/` holds portable OpenCode V2 agent definitions for global use. They are
+deliberately not baked into the image: they encode a personal workflow and
+should only appear in sessions where you install them. They are only active
+once installed and selected, and they assume the
+`opencode-go/deepseek-v4.1-flash` model from `opencode.json`; edit the `model:`
+line if you use another provider or model.
+
+| Agent | Mode | Role |
+| --- | --- | --- |
+| `copilot` | primary | Interactive agent: makes the smallest correct diff, follows the repository protocol, delegates research and builds, and asks before push, merge, or tag. |
+| `lead` | primary | Coordinates a gated change: routes work to `builder` and `review`, edits ordinary Markdown, and executes an approved merge. |
+| `builder` | subagent | Designs and implements one approved change, runs the project gate, and requests a fresh completion review. |
+| `review` | subagent | Reviews a frozen commit on the Spec and Standards axes and writes only the review document. |
+
+The definitions also carry permissions: `copilot` asks before `git push`,
+`git merge`, `git tag`, `git reset --hard`, `git clean`, `rm -rf`, and `sudo`;
+`builder` cannot launch subagents and asks before the Git writes it must not
+perform; `review` can edit only review Markdown. `lead` cannot edit code or
+always-code documentation and must not review or merge without owner approval.
+
+OpenCode discovers agents globally in `~/.config/opencode/agents/<name>.md` or
+per project in `.opencode/agents/<name>.md`. In this container `~/.config` is
+the repository's gitignored `.config/`, so install them on the host with:
+
+```sh
+mkdir -p .config/opencode/agents
+cp agents/*.md .config/opencode/agents/
+```
+
+They then persist across container runs without being committed. Install into a
+project's `.opencode/agents/` instead when the workflow belongs to that project.
+Select an agent in the TUI, or set `default_agent` in your OpenCode
+configuration to choose the primary agent new sessions start with.
 
 ## GitHub token
 
