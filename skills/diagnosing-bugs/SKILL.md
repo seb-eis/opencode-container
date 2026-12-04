@@ -57,3 +57,8 @@ instead of starting with logs; use `performance` for the measurement protocol.
 - state the confirmed hypothesis in the project record or final report.
 
 Do not close a bug without a regression test or a recorded reason one cannot be written.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [diagnosing-bugs skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

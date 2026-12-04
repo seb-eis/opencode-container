@@ -45,3 +45,8 @@ Record durable results, not a transcript:
 
 Use the project's existing request, planning, or decision records when assigned. Otherwise return the settled
 decisions directly. Do not write the design, implement the change, or approve the result as part of the interview.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [grilling skill](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

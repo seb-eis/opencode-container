@@ -49,3 +49,8 @@ trade-off is a product decision rather than an engineering detail.
 
 Finish with the chosen interface, hidden behaviour, seam and test surface, rejected alternatives, and remaining
 risks.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [codebase-design skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).

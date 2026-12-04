@@ -378,3 +378,11 @@ exercise the whole chain.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+### Third-party notices
+
+Several skills are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills)
+under the MIT license. Each adapted skill carries its own `LICENSE` and an
+attribution section: `codebase-design`, `diagnosing-bugs`, `domain-modeling`,
+`grill-with-docs`, `grilling`, `prototype`, `research`, `review-axes` (from
+upstream `code-review`), `tdd`, `teach`, and `writing-for-agents`.

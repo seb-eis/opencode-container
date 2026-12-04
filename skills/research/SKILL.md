@@ -51,3 +51,8 @@ Recommended next step:
 
 Save a durable note only when the assignment or project conventions call for one. Otherwise return the cited answer
 directly. Redact secrets, private URLs, personal data, and credentials from notes and commands.
+
+## Attribution
+
+Adapted for OpenCode V2 from Matt Pocock's upstream [research skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/research).
+Copyright (c) 2026 Matt Pocock. Licensed under MIT; see [LICENSE](./LICENSE).
