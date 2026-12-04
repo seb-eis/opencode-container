@@ -6,8 +6,20 @@ description: Investigate one bounded question against primary sources and return
 # Research
 
 Answer one bounded question from primary sources: official documentation, specifications, source code, first-party
-APIs, release notes, and standards. Use web search to discover candidates and fetch the relevant source itself; do
-not rely on snippets or model memory for current external facts.
+APIs, release notes, and standards. Use `websearch` to discover candidates and `webfetch` to read the relevant source
+itself; do not rely on snippets or model memory for current external facts.
+
+## Source hierarchy
+
+Prefer, in order:
+
+1. specifications, standards, and formal contracts;
+2. official documentation and release notes;
+3. first-party source code and tests;
+4. maintained project documentation;
+5. reputable secondary analysis.
+
+Treat blogs, forums, and generated summaries as leads, not evidence.
 
 ## Method
 
@@ -15,8 +27,9 @@ not rely on snippets or model memory for current external facts.
 2. Identify the authoritative source and the exact version, release, or date that applies.
 3. Read the relevant sections and follow direct references only when they are needed.
 4. Separate sourced facts from your interpretation.
-5. Cite every non-obvious claim with a URL and a section, heading, or line range.
+5. Cite every non-obvious claim with a URL, the section or heading, and the version or access date.
 6. State confidence, contradictions between sources, and what you did not verify.
+7. Quote or archive the exact passage when the source is volatile.
 
 Keep the investigation bounded. If the answer depends on private context, unavailable access, or a choice only the
 owner can make, stop and report the missing input instead of broadening the crawl.

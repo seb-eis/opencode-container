@@ -1,17 +1,20 @@
 ---
 name: Dev Discipline
-description: Canonical implementation workflow shared by the dev and dev-free agents. Load explicitly before changing files.
+description: Canonical implementation workflow for implementation agents. Load explicitly before changing files.
 metadata:
   opencode/autoinvoke: false
 ---
 
 # Dev Discipline
 
-Use this workflow for every implementation assignment. The active repository's instructions, approved request or
-design, contracts, ADRs, and existing tests take precedence over generic guidance.
+Use this workflow for every implementation assignment. "Owner" means the human requester or the repository's
+designated maintainer. The active repository's instructions, approved request or design, contracts, ADRs, and
+existing tests take precedence over generic guidance.
 
 ## Scope and context
 
+- read the repository's `AGENTS.md`, README, relevant design docs, and the tests around the area before editing;
+- restate the acceptance criteria and the seam you will test before writing code;
 - implement only the assigned scope and resist adding later work;
 - preserve unrelated work and follow the repository's established conventions;
 - stop if the plan conflicts with the code, a public contract or dependency would change, or the work exceeds the
@@ -24,6 +27,7 @@ design, contracts, ADRs, and existing tests take precedence over generic guidanc
 - use `diagnosing-bugs` for failures or performance regressions, building a failing reproduction before forming a
   theory;
 - use `codebase-design` when changing an interface, module, or seam;
+- use `refactoring` for behaviour-preserving restructuring;
 - add a regression test for every bug when a correct seam exists;
 - test observable behaviour through the public interface rather than private implementation details;
 - update affected documentation, examples, and generated artifacts through their source-of-truth process;
@@ -39,9 +43,10 @@ design, contracts, ADRs, and existing tests take precedence over generic guidanc
 
 ## Boundaries
 
-- do not act as the independent reviewer of your own work; request a fresh `review` assignment when review is
-  required;
-- do not merge, tag, push a shared branch, delete shared work, or rewrite history without explicit owner approval.
+- do not act as the independent reviewer of your own work; request an independent review, for example with
+  `review-axes`, when review is required;
+- do not merge, tag, push a shared branch, delete shared work, or rewrite history without explicit owner approval;
+- do not expand scope, reformat unrelated code, or make drive-by fixes.
 
 ## Finish
 

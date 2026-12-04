@@ -1,7 +1,6 @@
 ---
 name: Teach
 description: Manually load to teach a new skill or concept through a stateful, mission-driven, multi-session course with interactive HTML lessons, reusable assets, cited resources, and learning records.
-disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false
 ---
@@ -22,10 +21,10 @@ denials as unavailable. Do not promise saved or resumable state until a persiste
 
 If direct editing is unavailable, use the `question` tool to offer concrete paths:
 
-- Continue in an edit-capable primary agent such as `build`, carrying forward the selected teaching workspace and
+- Continue in an edit-capable primary agent, carrying forward the selected teaching workspace and
   teaching context. Mark this "(Recommended)" when it is available.
 - When `subagent` is available and permitted, keep the current agent as the interactive teacher and delegate
-  bounded artifact authoring to `dev` or `dev-free`.
+  bounded artifact authoring to an available implementation subagent.
 - Optionally continue with read-only planning in the current conversation, explicitly without persistence.
 
 Wait for the learner's choice. Artifact-authoring delegation is an explicit exception to the discovery/checking-only

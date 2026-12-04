@@ -11,8 +11,9 @@ purely mechanical renames. Follow the project's existing test conventions and qu
 ## Agree the seams first
 
 Write down the public interface under test, the seams that will be exercised, and what each seam catches or misses.
-Prefer an existing high seam over a new one. Use `codebase-design` when the interface shape is unclear. Ask the owner
-only when the seam is genuinely undecided and the choice affects the design.
+Prefer an existing high seam over a new one. Use `codebase-design` when the interface shape is unclear. Use
+`testing-strategies` when the choice is between unit, property-based, integration, contract, or parity coverage.
+Ask the owner only when the seam is genuinely undecided and the choice affects the design.
 
 ## The loop
 

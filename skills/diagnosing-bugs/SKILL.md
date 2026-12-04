@@ -45,7 +45,7 @@ help, but do not block if they are away. Discard or sharpen any hypothesis witho
 
 Prefer a debugger or focused boundary observation over broad logging. Tag temporary output with a unique prefix so
 cleanup is one search. For a performance regression, establish a baseline measurement first, then profile or bisect
-instead of starting with logs.
+instead of starting with logs; use `performance` for the measurement protocol.
 
 ## Fix and lock it down
 
@@ -53,7 +53,7 @@ instead of starting with logs.
 - watch it fail, apply the fix, and watch it pass;
 - rerun the original, unminimized reproduction;
 - if no correct seam exists, record the architectural gap and explain the alternative evidence;
-- remove all instrumentation and delete or clearly park throwaway probes outside the integration branch;
+- remove all instrumentation and delete or clearly park throwaway probes outside the shared working branch;
 - state the confirmed hypothesis in the project record or final report.
 
 Do not close a bug without a regression test or a recorded reason one cannot be written.

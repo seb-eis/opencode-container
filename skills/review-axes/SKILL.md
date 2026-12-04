@@ -35,6 +35,9 @@ Check the change against the repository's documented conventions and quality rul
 - documentation and generated-artifact freshness;
 - build, lint, type, and test results required by the project.
 
+For security-sensitive changes, run `security-review` as a focused pass and keep its findings on the appropriate
+axis.
+
 Where no standard is documented, use established engineering judgment and label it as such. Do not invent a
 repository policy.
 

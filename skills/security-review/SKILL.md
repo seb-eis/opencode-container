@@ -5,21 +5,39 @@ description: Threat modeling, secret scanning, dependency audit, and unsafe-code
 
 # Security Review
 
+## Model the threat first
+
+- Identify assets, actors, trust boundaries, entry points, and the data each path handles.
+- List abuse cases or apply a lightweight framework such as STRIDE; include insider, supply-chain, and
+  misconfiguration paths where relevant.
+- State assumptions about deployment, authentication, network exposure, and tenancy.
+
 ## Checks
 
-- Run the project's secret-scanning and license-header checks if they exist.
-- Run the project's dependency audit (for example `cargo deny`, `dotnet list package --vulnerable`, `pip-audit`).
+- Run the project's secret-scanning, dependency-audit, and licence-header checks when they exist.
+- Examples: `gitleaks`, `trufflehog`, `osv-scanner`, `cargo deny`, `dotnet list package --vulnerable`, `pip-audit`,
+  `npm audit`, `trivy`.
 - Review unsafe code, FFI, and platform boundaries.
+- Review CI/CD permissions, build scripts, and container images as part of the supply chain.
 
 ## Review areas
 
-- Secrets in code, config, or tests.
-- Injection risks (SQL, command, path traversal).
-- Authentication and authorisation boundaries.
-- Dependency vulnerabilities and licence compliance.
-- Data handling and redaction in logs and artifacts.
+- Authentication, authorisation, session handling, and least privilege.
+- Input validation and output encoding; injection (SQL, command, template, path traversal), deserialization, SSRF.
+- Cryptography: correct primitives, key management, randomness, and constant-time comparisons where required.
+- Secrets in code, config, tests, logs, artifacts, and error messages.
+- Dependency vulnerabilities, licence compliance, and unpinned or untrusted sources.
+- File and path handling, temporary files, archive extraction, and permissions.
+- Logging, redaction, error handling, and data retention.
+- Secure defaults and fail-closed behaviour.
 
 ## Findings
 
-- Treat any finding as blocking until resolved or explicitly accepted by the owner.
-- Record findings and resolutions in the project's audit or review record.
+- Record location, evidence, impact, reproduction, recommended fix, and verification for each finding.
+- Assign severity using the project's scale; if none exists, use critical/high/medium/low and say so.
+- Treat any finding as blocking until it is resolved, accepted by the owner, or explicitly downgraded under the
+  project's policy.
+- Redact secrets and private data from findings, commands, and logs.
+- Record findings and resolutions in the project's audit or review record when one exists; otherwise return them
+  directly.
+- Use `review-axes` for a full standards-and-spec verdict when the security review is part of a change review.
