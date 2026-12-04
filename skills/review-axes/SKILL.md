@@ -6,8 +6,19 @@ description: Review a change on separate Standards and Spec axes, label findings
 # Review Axes
 
 Pin the exact scope before reviewing: base and head commit for Git changes, or specific artifact versions otherwise.
-Confirm that the scope is non-empty. Read the local instructions, request, acceptance criteria, contracts, and relevant
-standards yourself rather than relying on a summary.
+Confirm that the scope is non-empty. Verify the caller's brief against the pinned artifacts rather than relying on a
+summary; read the local instructions and only the standards the change touches.
+
+## Scope and proportionality
+
+Review the pinned diff and the artifacts it changes, not the whole repository. A pre-existing defect is in scope
+only when the change depends on it or makes it worse. Match the depth to the change: a gate, checker, hook,
+permission rule set, or security control gets adversarial cases, a patched copy to prove a new test fails without its
+guard, and at most one live probe where static evidence cannot settle a permission question; a prose or instruction
+change to an agent definition is a standard review, and only a change to its permission rules is deep. Ordinary code
+and docs get the diff, the changed tests, the changed statements, and one gate run. A Minor or Note needs a location
+and the rule, not a scratch reproduction. Stop when no Blocker or Major remains; finish the findings already open,
+but do not open a new line of investigation for a Note.
 
 Use one review context and two passes.
 
