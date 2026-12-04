@@ -39,13 +39,19 @@ RUN mkdir -p \
     /home/node/.local/share/opencode/snapshot \
     /home/node/.cache \
     /opt/opencode/skills \
+    /etc/opencode/agents \
     /workspace \
     /tmp/opencode \
-    && chown -R node:node /home/node /workspace /tmp/opencode /opt/opencode
+    && chown -R node:node /home/node /workspace /tmp/opencode /opt/opencode /etc/opencode
 
 # Shared OpenCode skills (baked into the image so they survive the
 # bind-mounted ~/.config at runtime).
 COPY --chown=node:node skills /opt/opencode/skills
+
+# Shared OpenCode agents (baked into the system config directory, which
+# OpenCode reads for every user and project; the ~/.config mount cannot
+# hide it).
+COPY --chown=node:node agents /etc/opencode/agents
 
 # The same health check runs at build time and from `make check` in every
 # derived image.

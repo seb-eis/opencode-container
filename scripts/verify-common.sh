@@ -34,6 +34,13 @@ test -w /home/node/.config/opencode
 test -w /home/node/.local/share/opencode
 test -w /home/node/.local/share/opencode/snapshot
 
+# Shared agents are baked in as system configuration and must be discoverable
+# by the runtime user.
+for agent in copilot lead builder review; do
+	test -s "/etc/opencode/agents/$agent.md"
+done
+opencode debug agents | jq -e '(["copilot", "lead", "builder", "review"] - map(.id)) | length == 0' >/dev/null
+
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp" /tmp/npm-cache' EXIT
 sqlite3 "$tmp/check.db" 'CREATE TABLE t(x); INSERT INTO t VALUES (1);'
