@@ -30,7 +30,7 @@ these instructions do not apply.
 | `opencode` | Launcher: `podman run ... "$IMAGE" "$@"` |
 | `opencode.json` | Maps the OpenCode Go provider to the `opencode_api_key` podman secret; mounted read-only when the secret exists |
 | `skills/` | Shared OpenCode skills baked into the image at `/opt/opencode/skills` and registered via `opencode.json` |
-| `agents/` | Shared OpenCode agent definitions baked into the image at `/etc/opencode/agents` as system configuration |
+| `agents/` | Global, repository-agnostic `sys-*` OpenCode agent definitions baked into the image at `/etc/opencode/agents` as system configuration |
 | `.config/` | Gitignored, mounted at `~/.config`; holds git credentials and `service.json` |
 | `README.md` | User-facing build/run/token documentation |
 | `AGENTS.md` | Canonical agent instructions (this file) |
@@ -79,7 +79,7 @@ Python-based 3.x, not mikefarah's v4).
 | `/workspace` | Host directory — persists. Put all work here. |
 | `~/.local/share/opencode` | Named podman volume `opencode-data-<12 hex>` (one per launch directory by default) — persists (sessions, logs, shell history). Set `OPENCODE_VOLUME` to share one volume across directories. |
 | `~/.config` | Repository `.config/` mounted at `~/.config` (`OPENCODE_USERCONFIG` overrides) — persists (gitignored git config, credentials, and `service.json`). |
-| `/etc/opencode/agents` | Image content — persists for the life of the image; rebuild to change the standard agents. |
+| `/etc/opencode/agents` | Image content — persists for the life of the image; rebuild to change the global `sys-*` agents. |
 | `~/.local/share/opencode/snapshot` | **tmpfs**, mode `1777` — wiped every run. `git init` works, but never store anything needed later. |
 | `/`, `/tmp`, rest of `$HOME` | Container-local — lost on exit. |
 

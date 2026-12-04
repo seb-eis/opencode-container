@@ -54,8 +54,8 @@ ltrace, pkg-config, and the OpenCode CLI. The base itself provides Debian 13
 `sqlite3`/`sqlite3-tools` (`sqlite3_analyzer`, `sqldiff`), `unzip`/`zip`,
 `zstd`, `lsof`, `iproute2` (`ss`/`ip`), `psmisc`, `man-db`,
 `openssh-client`, `rsync`, `xxd`, `shellcheck`, `shfmt`, and `git-lfs`. The
-base also bakes the shared skills at `/opt/opencode/skills` and the standard
-agents at `/etc/opencode/agents`; see [Shared skills and
+base also bakes the shared skills at `/opt/opencode/skills` and the global
+`sys-*` agents at `/etc/opencode/agents`; see [Shared skills and
 agents](#shared-skills-and-agents).
 
 Debian's `yq` package is the Python-based 3.x implementation, not mikefarah's
@@ -189,7 +189,7 @@ that is forwarded to the OpenCode CLI.
 ## Shared skills and agents
 
 Beyond the toolchain, the repository carries workflow material for OpenCode:
-shared skills and standard agent definitions that ship in every image.
+shared skills and global `sys-*` agent definitions that ship in every image.
 
 ### Shared skills
 
@@ -243,33 +243,42 @@ exercise the whole uncached chain.
 
 ### Agent definitions
 
-`agents/` holds the standard OpenCode V2 agent definitions. They are copied
-into every image at `/etc/opencode/agents`, OpenCode's system configuration
-directory, so every variant has the same agents without a copy step. The
-writable `~/.config` mount cannot hide them. They assume the
-`opencode-go/deepseek-v4.1-flash` model from `opencode.json`; edit the `model:`
-line if you use another provider or model.
+`agents/` holds the global OpenCode V2 agent definitions. They use the `sys-`
+prefix and are copied into every image at `/etc/opencode/agents`, OpenCode's
+system configuration directory, so every variant has the same agents without a
+copy step. They are deliberately repository- and work-agnostic: they read the
+current repository's `AGENTS.md`, process documentation, and conventions and
+adapt to whatever project they are in. The writable `~/.config` mount cannot
+hide them. They assume the `opencode-go/deepseek-v4.1-flash` model from
+`opencode.json`; edit the `model:` line if you use another provider or model.
 
 | Agent | Mode | Role |
 | --- | --- | --- |
-| `copilot` | primary | Interactive agent: makes the smallest correct diff, follows the repository protocol, delegates research and builds, and asks before push, merge, or tag. |
-| `lead` | primary | Coordinates a gated change: routes work to `builder` and `review`, edits ordinary Markdown, and executes an approved merge. |
-| `builder` | subagent | Designs and implements one approved change, runs the project gate, and requests a fresh completion review. |
-| `review` | subagent | Reviews a frozen commit on the Spec and Standards axes and writes only the review document. |
+| `sys-copilot` | primary | Global default interactive agent: makes the smallest correct diff, follows the current repository's protocol, delegates research and builds, and asks before push, merge, or tag. |
+| `sys-lead` | primary | Coordinates a gated change: routes work to `sys-builder` and `sys-review`, edits ordinary Markdown, and executes an approved merge. |
+| `sys-builder` | subagent | Designs and implements one approved change, runs the project gate, and requests a fresh `sys-review`. |
+| `sys-review` | subagent | Reviews a frozen commit on the Spec and Standards axes and writes only the review document. |
 
-The definitions also carry permissions: `copilot` asks before `git push`,
+The definitions also carry permissions: `sys-copilot` asks before `git push`,
 `git merge`, `git tag`, `git reset --hard`, `git clean`, `rm -rf`, and `sudo`;
-`builder` cannot launch subagents and asks before the Git writes it must not
-perform; `review` can edit only review Markdown. `lead` cannot edit code or
-always-code documentation and must not review or merge without owner approval.
+`sys-builder` cannot launch subagents and asks before the Git writes it must not
+perform; `sys-review` can edit only review Markdown. `sys-lead` cannot edit code
+or always-code documentation and must not review or merge without owner
+approval.
 
-To add or change a standard agent, edit `agents/<name>.md` and rebuild the base,
-just like a skill. OpenCode can also discover user agents in
-`~/.config/opencode/agents/<name>.md` and project agents in
-`.opencode/agents/<name>.md`, but the system-level definitions take precedence
-for a matching ID; use a different ID for a local variant. Select an agent in
-the TUI, or set `default_agent` in your OpenCode configuration to choose the
-primary agent new sessions start with.
+The `sys-` prefix is deliberate. Keep repository-local agents prefix-free (for
+example `copilot`, `lead`, `builder`, `review`) so they cannot collide with the
+global set. A repository's prefix-free agents are used when that repository
+defines them; the global `sys-*` agents remain available for every other
+project. Do not reuse the `sys-` prefix for local agents.
+
+`opencode.json` sets `default_agent` to `sys-copilot`; a repository can override
+that with its own prefix-free agent. To add or change a global agent, edit
+`agents/sys-<name>.md` and rebuild the base, just like a skill. OpenCode can also
+discover personal agents in `~/.config/opencode/agents/<name>.md` and project
+agents in `.opencode/agents/<name>.md`; the system-level definitions take
+precedence for a matching ID, so give personal agents a different prefix (for
+example `user-`) and keep project agents prefix-free.
 
 ## GitHub token
 
