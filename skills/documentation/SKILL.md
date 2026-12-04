@@ -1,6 +1,6 @@
 ---
 name: Documentation
-description: Authoring and maintaining DocFX, rustdoc, and mkdocstrings documentation. Use when adding or updating docs, API docs, or changelogs.
+description: Authoring and maintaining project documentation. Use when adding or updating docs, API docs, or changelogs.
 ---
 
 # Documentation
@@ -8,19 +8,22 @@ description: Authoring and maintaining DocFX, rustdoc, and mkdocstrings document
 ## Keep docs in sync
 
 - Update API docs alongside implementation changes.
-- Keep `docs/` consistent with code and contracts.
+- Keep documentation consistent with code and contracts.
 
 ## Checks
 
-- Run `tools/check_docs_links.py`.
-- Run `tools/check_doc_math.py`.
+- Run the project's documentation link and convention checks if they exist.
+- Validate any math, diagram, or generated content with the project's tooling.
 
 ## Toolchain
 
+Common toolchains by language:
+
 - .NET: DocFX.
 - Rust: rustdoc (`cargo doc`).
-- Python: mkdocstrings.
+- Python: mkdocstrings / Sphinx.
+- General: Markdown, AsciiDoc.
 
 ## Commits
 
-- Use `[skip ci]` for documentation-only commits and merges per the CI policy.
+- Use the project's documentation-only commit convention when one exists.

@@ -8,8 +8,8 @@ description: Profiling, benchmarking, and regression detection. Use when code is
 ## Measure first
 
 - Establish a baseline with the repository's benchmark tooling (`cargo bench`, .NET benchmarks,
-  pytest where present) before changing anything.
-- Record baselines and thresholds in `tests/reference/bench/`.
+  pytest, or equivalent) before changing anything.
+- Record baselines and thresholds in the project's benchmark reference location.
 
 ## Change and compare
 
@@ -19,7 +19,7 @@ description: Profiling, benchmarking, and regression detection. Use when code is
 ## Regressions
 
 - A performance regression is a failing gate. Treat it like a bug: reproduce, minimise, fix, add a guard.
-- Document the root cause and the measurement in the step page or audit record.
+- Document the root cause and the measurement in the project's record.
 
 ## Profiling tools
 

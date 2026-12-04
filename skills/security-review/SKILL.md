@@ -7,10 +7,9 @@ description: Threat modeling, secret scanning, dependency audit, and unsafe-code
 
 ## Checks
 
-- Run `tools/check-no-secrets.py`.
-- Run `cargo deny --manifest-path src/rust/Cargo.toml check`.
-- Run `tools/check-license-headers.py`.
-- Review unsafe Rust, P/Invoke boundaries, and FFI.
+- Run the project's secret-scanning and license-header checks if they exist.
+- Run the project's dependency audit (for example `cargo deny`, `dotnet list package --vulnerable`, `pip-audit`).
+- Review unsafe code, FFI, and platform boundaries.
 
 ## Review areas
 
@@ -23,4 +22,4 @@ description: Threat modeling, secret scanning, dependency audit, and unsafe-code
 ## Findings
 
 - Treat any finding as blocking until resolved or explicitly accepted by the owner.
-- Record findings and resolutions in the audit or review record.
+- Record findings and resolutions in the project's audit or review record.

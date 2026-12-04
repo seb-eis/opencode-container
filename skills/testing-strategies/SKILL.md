@@ -6,14 +6,14 @@ description: Property-based testing, fuzzing, integration and contract tests bey
 # Testing Strategies
 
 This page covers test layers beyond unit TDD. The red-green loop itself lives in
-the `tdd` skill; test tiers, doubles, and parity rules live in
-`docs/planning/03-quality-strategy.md`.
+the `tdd` skill; test tiers, doubles, and parity rules live in the project's
+quality strategy document.
 
 ## Choose the layer
 
 - **Unit** — pure logic, fast, deterministic.
 - **Property-based** — invariants over generated inputs (Hypothesis, proptest).
-- **Fuzzing** — parsers and untrusted input (cargo-fuzz).
+- **Fuzzing** — parsers and untrusted input (cargo-fuzz, atheris).
 - **Integration** — real boundaries, files, and processes.
 - **Parity** — scientific results against reference implementations.
 
