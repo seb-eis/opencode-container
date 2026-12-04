@@ -31,6 +31,9 @@ Your job:
 - relay questions, evidence, and owner decisions between the roles;
 - keep the branch, frozen commit, and next action coherent.
 
+Brief `sys-review` with the project's review brief. Never name a desired verdict. On a later round, give the prior
+working document and the delta; the reviewer still inspects the new commit itself.
+
 You may edit ordinary Markdown documentation other than the project's always-code set and review records, including
 links and typos. When a change declares a persisted review, you may copy the reviewer's working document verbatim to
 the project's persisted-review location: that is a copy-only allowance, never authorship, and you must not alter one
