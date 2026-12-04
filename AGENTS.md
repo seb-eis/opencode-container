@@ -29,6 +29,7 @@ these instructions do not apply.
 | `scripts/install-token.sh` | Stores/rotates the GitHub token in the credential helper file |
 | `opencode` | Launcher: `podman run ... "$IMAGE" "$@"` |
 | `opencode.json` | Maps the OpenCode Go provider to the `opencode_api_key` podman secret; mounted read-only when the secret exists |
+| `skills/` | Shared OpenCode skills baked into the image at `/opt/opencode/skills` and registered via `opencode.json` |
 | `.config/` | Gitignored, mounted at `~/.config`; holds git credentials and `service.json` |
 | `README.md` | User-facing build/run/token documentation |
 | `AGENTS.md` | Canonical agent instructions (this file) |

@@ -1,6 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode-go/deepseek-v4.1-flash",
+  "skills": [
+    "/opt/opencode/skills"
+  ],
   "providers": {
     "opencode-go": {
       "settings": {
