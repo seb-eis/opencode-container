@@ -27,6 +27,27 @@ description: Authoring and maintaining project documentation. Use when adding or
 - Prefer descriptive link text over "here" or bare URLs.
 - Use headings in order and provide alt text for meaningful images.
 
+
+## Visuals and structure (backend-aware)
+
+- Detect the documentation backend and its supported features before writing; research its syntax (admonitions,
+  tabs, cards, icons, Mermaid) and use it instead of plain generic Markdown.
+- Prefer Mermaid diagrams over ASCII or text diagrams whenever the backend renders them.
+- Use the backend's admonitions/callouts for notes, tips, warnings, and deprecations; reserve plain blockquotes
+  for quotations.
+- Add runnable code examples whenever the reader is expected to write code; annotate key lines and keep expected
+  output current.
+- Use simple lists only for true sequences or sets; prefer tables for parameters, options, comparisons, and any
+  tabular data.
+- Use grid/card layouts with short descriptions for navigation and overview pages instead of long bullet lists.
+- Embed theme-matching icons in headings, cards, and admonitions where supported, keeping them meaningful and
+  accessible.
+- Use tabs for language or tool variants and collapsible sections for optional deep dives.
+- Use syntax highlighting, line numbers, and copy buttons where available; keep snippets minimal but complete.
+- Prefer diagrams + tables + short prose over walls of text; keep every page scannable.
+- Verify rendered output (diagrams, admonitions, cards, icons) with the project's docs build or preview.
+- Keep icon and colour choices compatible with both light and dark themes; avoid decorative overload.
+
 ## Checks
 
 - Run the project's documentation build, link checker, spelling, and convention checks when they exist.
