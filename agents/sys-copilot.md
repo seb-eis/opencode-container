@@ -2,8 +2,6 @@
 description: The global, repository- and work-agnostic copilot and default primary agent. Makes direct edits, follows whichever repository protocol it finds, and may bypass it only with explicit user approval.
 mode: primary
 model: opencode-go/deepseek-v4.1-flash
-# 40 steps covers a direct request plus one delegated build without a restart.
-steps: 40
 permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: subagent, resource: "explore", effect: allow }
